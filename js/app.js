@@ -184,6 +184,12 @@ function fileToJpeg(file, max = 500) {
     img.src = url;
   });
 }
+const DEFAULT_LOGO = 'icons/logo.png';
+function defaultLogoJpeg() { return fetch(DEFAULT_LOGO).then(r => r.blob()).then(b => fileToJpeg(b)).catch(() => null); }
+function hero(sub) {
+  const cfg = S.config || {};
+  return `<div class="hero"><img src="${cfg.logo || DEFAULT_LOGO}" alt="Logo"><div><div class="hero-t">${esc(cfg.caserne || 'Sapeurs-Pompiers d’Épieds-en-Beauce')}</div><div class="hero-s">${sub}</div></div></div>`;
+}
 function readFileText(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(r.error); r.readAsText(file); }); }
 
 /* ------------------------------ Barre supérieure ------------------------------ */
@@ -203,7 +209,7 @@ function syncBadge() {
 function renderTopbar(path) {
   const cfg = S.config;
   const kiosk = path.startsWith('emargement');
-  const logo = cfg.logo ? `<img src="${cfg.logo}" alt="">` : `<span class="logo-ph">${ic('shield', 26)}</span>`;
+  const logo = `<img src="${cfg.logo || DEFAULT_LOGO}" alt="">`;
   let right = '';
   if (MODE) {
     right += `<span id="syncbadge">${syncBadge()}</span>`;
@@ -276,6 +282,7 @@ window.addEventListener('hashchange', render);
 function viewWelcome() {
   renderTopbar('bienvenue');
   app.innerHTML = `
+  ${hero('Manœuvres &amp; émargement')}
   <h1>Bienvenue</h1>
   <p class="lead">Comment cet appareil va-t-il être utilisé&nbsp;?</p>
   <div class="tiles">
@@ -324,6 +331,7 @@ function viewSetup() {
   </div>
   <p class="center"><button class="linkbtn" id="chgmode">Changer le mode de cet appareil</button></p>`;
   $('#chgmode').addEventListener('click', () => { localStorage.removeItem('mode'); location.reload(); });
+  defaultLogoJpeg().then(d => { if (d && !logo) { logo = d; $('#logoprev').innerHTML = `<img src="${logo}" alt="Logo">`; } });
   $('#logofile').addEventListener('change', e => guard(async () => {
     const f = e.target.files[0]; if (!f) return;
     logo = await fileToJpeg(f); $('#logoprev').innerHTML = `<img src="${logo}" alt="Logo">`;
@@ -452,6 +460,7 @@ async function viewHome() {
       <span class="ic">${ic(icon, 34)}</span><div><strong>${t}</strong><span>${sub}</span></div>${lock && !admin ? `<span class="lockmark">${ic('lock', 18)}</span>` : ''}</a>`;
   app.innerHTML = `
   ${RO() ? `<div class="alert info">${ic('eye')} <div>Mode consultation (lecture seule). ${lastPull ? `Données récupérées le ${esc(dateTime(lastPull))}.` : 'Données pas encore récupérées.'} <button class="linkbtn" id="refresh">Actualiser</button></div></div>` : ''}
+  ${hero(esc(cap(dateLong(new Date().toLocaleDateString('fr-CA')))))}
   ${banner}
   <div class="tiles">
     ${tile('#/manoeuvres', 'calendar', 'Manœuvres', 'Créer, suivre et clôturer les manœuvres', true)}

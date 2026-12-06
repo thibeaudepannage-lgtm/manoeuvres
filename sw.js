@@ -1,6 +1,6 @@
 /* Service worker : met l'application en cache pour un fonctionnement 100 % hors ligne.
    Pensez à incrémenter VERSION à chaque mise à jour des fichiers. */
-const VERSION = 'manoeuvres-v2';
+const VERSION = 'manoeuvres-v3';
 const FILES = ['./', 'index.html', 'css/app.css', 'js/config.js', 'js/db.js', 'js/pdf.js', 'js/sync.js', 'js/reports.js', 'js/app.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 

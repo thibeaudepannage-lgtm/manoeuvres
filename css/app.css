@@ -1,8 +1,10 @@
 :root {
-  --navy: #0b2545; --navy2: #13315c; --blue: #1d4e89; --red-accent: #c8102e;
-  --bg: #eef2f6; --card: #fff; --line: #d7dee7; --text: #1b2733; --muted: #5d6b7a;
-  --green: #1e8e4e; --green-bg: #e3f4ea; --orange: #c96f00; --orange-bg: #fff2dc; --red: #c0392b; --red-bg: #fbe6e3;
-  --radius: 14px; --shadow: 0 1px 4px rgba(11, 37, 69, .08);
+  /* Thème rouge sapeurs-pompiers (« navy » = couleur principale) */
+  --navy: #a3141c; --navy2: #6f0b11; --blue: #b3121f; --red-accent: #f2b21b; --ink: #2a1416;
+  --bg: #f6f1f0; --card: #fff; --line: #eadcda; --text: #221a1b; --muted: #6e5f60;
+  --green: #1e8e4e; --green-bg: #e3f4ea; --orange: #c96f00; --orange-bg: #fff2dc; --red: #d0342c; --red-bg: #fde7e4;
+  --radius: 16px; --shadow: 0 2px 10px rgba(80, 10, 15, .08);
+  --grad: linear-gradient(135deg, #c8161f 0%, #8e0f16 60%, #5e0a0f 100%);
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -186,3 +188,52 @@ table.t { width: 100%; border-collapse: collapse; background: #fff; }
   .li-right { display: none; }
 }
 @media print { #topbar, .btn { display: none !important; } }
+
+/* ===================== Habillage rouge ===================== */
+body { background: radial-gradient(1200px 500px at 50% -200px, #fbe3e1 0%, transparent 70%), var(--bg); background-attachment: fixed; }
+#topbar { background: var(--grad); border-bottom: 4px solid var(--red-accent); box-shadow: 0 4px 18px rgba(94, 10, 15, .35); }
+.brand img { height: 52px; width: 52px; border-radius: 50%; padding: 2px; box-shadow: 0 0 0 2px rgba(255,255,255,.7), 0 3px 8px rgba(0,0,0,.3); }
+.brand .bt { letter-spacing: .01em; text-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.brand .bt small { color: #ffd9d6; }
+.tbtn { background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.22); }
+.tbtn:hover { background: rgba(255,255,255,.24); }
+.sync { background: rgba(0,0,0,.18); }
+h1, h2 { color: var(--ink); }
+h1 { font-weight: 800; letter-spacing: -.01em; }
+h2 .ico, h1 .ico { color: var(--navy); }
+
+/* En-tête avec logo (accueil / bienvenue) */
+.hero { display: flex; align-items: center; gap: 20px; background: var(--grad); color: #fff; border-radius: 22px; padding: 18px 24px; margin-bottom: 22px; box-shadow: 0 8px 24px rgba(110, 11, 17, .28); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255,255,255,.07); }
+.hero img { width: 104px; height: 104px; border-radius: 50%; background: #fff; object-fit: contain; padding: 3px; flex: none; box-shadow: 0 0 0 4px rgba(255,255,255,.25), 0 6px 16px rgba(0,0,0,.3); }
+.hero-t { font-size: 26px; font-weight: 800; line-height: 1.15; text-shadow: 0 1px 3px rgba(0,0,0,.25); }
+.hero-s { margin-top: 4px; font-size: 17px; color: #ffe1de; }
+.hero-s::before { content: ""; display: inline-block; width: 26px; height: 3px; background: var(--red-accent); border-radius: 2px; vertical-align: middle; margin-right: 10px; }
+
+/* Tuiles */
+.tile { border-radius: 22px; box-shadow: var(--shadow); border: 1px solid var(--line); color: var(--ink); overflow: hidden; }
+.tile::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--grad); }
+.tile:hover { border-color: #e2b9b6; box-shadow: 0 8px 22px rgba(110, 11, 17, .14); transform: translateY(-2px); }
+.tile .ic { background: var(--grad); box-shadow: inset 0 -4px 0 var(--red-accent), 0 4px 10px rgba(110, 11, 17, .3); }
+.mini { color: var(--ink); border: 1px solid var(--line); }
+.mini .ico { color: var(--navy); }
+.mini:hover { border-color: #e2b9b6; }
+
+/* Boutons & champs */
+.btn:not(.green):not(.red):not(.secondary):not(.ghost) { background: var(--grad); border-color: #8e0f16; box-shadow: 0 3px 10px rgba(110, 11, 17, .25); }
+.btn.green { box-shadow: 0 3px 10px rgba(30, 142, 78, .25); }
+.btn.secondary { border-color: var(--navy); color: var(--navy); }
+input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 3px rgba(179, 18, 31, .15); }
+.check-list label:has(input:checked) { background: #fdf0ef; }
+.big-ic, .datebox, .counter, .tab.on { background: var(--grad); }
+.datebox span, .counter span { color: #ffd9d6; }
+.kpi { border-left-color: var(--navy); }
+.t th { background: #faf5f4; }
+.alert.info, .howto, .b-blue { background: #fbeceb; color: var(--navy2); }
+.toast { background: #2b1d1e; }
+.modal-back { background: rgba(30, 6, 8, .62); }
+.sigpad { border-color: var(--navy); }
+.list-item { border: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .hero { padding: 14px 16px; gap: 14px; } .hero img { width: 72px; height: 72px; } .hero-t { font-size: 20px; }
+}
